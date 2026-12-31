@@ -189,6 +189,10 @@ mvn -version
 
 The root-level `Jenkinsfile` checks out the repository, runs `mvn -B clean test`, publishes Maven Surefire XML results, and archives generated ExtentReports and Log4j2 logs. Configure the Jenkins agent with JDK 17 and Maven on `PATH`, and create a Pipeline or Multibranch Pipeline job that uses this repository. The agent needs internet access to reach the public Swagger Petstore API.
 
+### Running Tests in GitHub Actions
+
+The `.github/workflows/maven.yml` workflow runs `mvn clean test` on pushes, pull requests, and manual dispatches using Java 17. Each run uploads the Maven Surefire results, ExtentReports, and logs as the `test-reports` artifact, including when tests fail. The runner needs internet access to reach the public Swagger Petstore API.
+
 ### Enabling Optional Suite Classes in `testng.xml`
 
 By default, `PetSuite` in `testng.xml` executes `api.test.UserTests`. Additional classes (`api.test.UserTests2` and `api.test.DataDrivenTests`, referenced in comments as `DDTests`) can be enabled by uncommenting or adding their `<class>` entries inside `testng.xml`:
