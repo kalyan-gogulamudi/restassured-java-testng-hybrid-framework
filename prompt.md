@@ -67,8 +67,6 @@ Verification Rules:
 
 
 #Prompt2
-You are working inside the local Maven project at:
-D:\projects\API\RestAssuredHybridFramework
 
 Before writing any code, inspect the existing framework files to match their exact package names, coding style, POJO conventions, Log4j2 logger setup, Java Faker usage, TestNG annotations, and assertion patterns:
 1. pom.xml

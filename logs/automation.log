@@ -62,3 +62,47 @@
 21:06:35.793 [main] INFO  api.test.StoreTests2 - ********** Reading order ***************
 21:06:38.142 [main] INFO  api.test.StoreTests2 - ********** Deleting order ***************
 21:06:39.665 [main] INFO  api.test.StoreTests2 - ********** Verifying deleted order ***************
+21:13:46.949 [main] DEBUG api.test.PetTests - Pet test setup completed
+21:13:46.963 [main] INFO  api.test.PetTests - ********** Creating pet ***************
+21:13:52.134 [main] INFO  api.test.PetTests - ********** Pet is created ***************
+21:13:52.140 [main] INFO  api.test.PetTests - ********** Reading pet info ***************
+21:13:53.731 [main] INFO  api.test.PetTests - ********** Finding pets by status ***************
+21:13:55.751 [main] INFO  api.test.PetTests - ********** Updating pet ***************
+21:13:57.440 [main] INFO  api.test.PetTests - ********** Uploading pet image ***************
+21:13:59.228 [main] INFO  api.test.PetTests - ********** Deleting pet ***************
+21:14:00.893 [main] INFO  api.test.PetTests - ********** Verifying deleted pet ***************
+21:14:54.173 [main] DEBUG api.test.PetTests - Pet test setup completed
+21:14:54.188 [main] INFO  api.test.PetTests - ********** Creating pet ***************
+21:14:58.998 [main] INFO  api.test.PetTests - ********** Pet is created ***************
+21:14:59.006 [main] INFO  api.test.PetTests - ********** Reading pet info ***************
+21:15:00.876 [main] INFO  api.test.PetTests - ********** Finding pets by status ***************
+21:15:03.215 [main] INFO  api.test.PetTests - ********** Updating pet ***************
+21:15:05.315 [main] INFO  api.test.PetTests - ********** Uploading pet image ***************
+21:15:07.536 [main] INFO  api.test.PetTests - ********** Deleting pet ***************
+21:15:09.137 [main] INFO  api.test.PetTests - ********** Verifying deleted pet ***************
+21:15:43.635 [main] DEBUG api.test.UserTests - debugging.....
+21:15:43.645 [main] INFO  api.test.UserTests - ********** Creating user  ***************
+21:15:52.081 [main] INFO  api.test.UserTests - **********User is creatged  ***************
+21:15:52.091 [main] INFO  api.test.UserTests - ********** Reading User Info ***************
+21:15:53.938 [main] INFO  api.test.UserTests - **********User info  is displayed ***************
+21:15:53.939 [main] INFO  api.test.UserTests - ********** Updating User ***************
+21:15:55.531 [main] INFO  api.test.UserTests - ********** User updated ***************
+21:15:57.140 [main] INFO  api.test.UserTests - **********   Deleting User  ***************
+21:15:58.682 [main] INFO  api.test.UserTests - ********** User deleted ***************
+21:15:58.699 [main] DEBUG api.test.StoreTests - debugging.....
+21:15:58.699 [main] INFO  api.test.StoreTests - ********** Reading store inventory ***************
+21:16:00.659 [main] INFO  api.test.StoreTests - ********** Creating order ***************
+21:16:02.687 [main] INFO  api.test.StoreTests - ********** Order created ***************
+21:16:02.688 [main] INFO  api.test.StoreTests - ********** Reading order ***************
+21:16:04.548 [main] INFO  api.test.StoreTests - ********** Deleting order ***************
+21:16:06.414 [main] INFO  api.test.StoreTests - ********** Order deleted ***************
+21:16:06.417 [main] INFO  api.test.StoreTests - ********** Verifying deleted order ***************
+21:16:08.082 [main] DEBUG api.test.PetTests - Pet test setup completed
+21:16:08.083 [main] INFO  api.test.PetTests - ********** Creating pet ***************
+21:16:10.364 [main] INFO  api.test.PetTests - ********** Pet is created ***************
+21:16:10.368 [main] INFO  api.test.PetTests - ********** Reading pet info ***************
+21:16:12.567 [main] INFO  api.test.PetTests - ********** Finding pets by status ***************
+21:16:16.218 [main] INFO  api.test.PetTests - ********** Updating pet ***************
+21:16:18.601 [main] INFO  api.test.PetTests - ********** Uploading pet image ***************
+21:16:20.829 [main] INFO  api.test.PetTests - ********** Deleting pet ***************
+21:16:22.419 [main] INFO  api.test.PetTests - ********** Verifying deleted pet ***************
