@@ -26,6 +26,7 @@
 - [Project Structure](#-project-structure)
 - [Getting Started](#-getting-started)
 - [Running Tests](#-running-tests)
+- [Continuous Integration (CI)](#-continuous-integration-ci)
 - [Framework Design Highlights](#-framework-design-highlights)
 - [Reporting & Logging](#-reporting--logging)
 - [Extending the Framework](#-extending-the-framework)
@@ -185,14 +186,6 @@ mvn -version
 | **Run a single test class** | `mvn clean test -Dtest=api.test.UserTests` |
 | **Run a single test method** | `mvn clean test -Dtest=api.test.UserTests#testPostUser` |
 
-### Running Tests in Jenkins
-
-The root-level `Jenkinsfile` checks out the repository, runs `mvn -B clean test`, publishes Maven Surefire XML results, and archives generated ExtentReports and Log4j2 logs. Configure the Jenkins agent with JDK 17 and Maven on `PATH`, and create a Pipeline or Multibranch Pipeline job that uses this repository. The agent needs internet access to reach the public Swagger Petstore API.
-
-### Running Tests in GitHub Actions
-
-The `.github/workflows/maven.yml` workflow runs `mvn clean test` on pushes, pull requests, and manual dispatches using Java 17. Each run uploads the Maven Surefire results, ExtentReports, and logs as the `test-reports` artifact, including when tests fail. The runner needs internet access to reach the public Swagger Petstore API.
-
 ### Enabling Optional Suite Classes in `testng.xml`
 
 By default, `PetSuite` in `testng.xml` executes `api.test.UserTests`. Additional classes (`api.test.UserTests2` and `api.test.DataDrivenTests`, referenced in comments as `DDTests`) can be enabled by uncommenting or adding their `<class>` entries inside `testng.xml`:
@@ -204,6 +197,27 @@ By default, `PetSuite` in `testng.xml` executes `api.test.UserTests`. Additional
     <class name="api.test.DataDrivenTests"/>
 </classes>
 ```
+
+---
+
+## 🔄 Continuous Integration (CI)
+
+The framework supports automated test execution with both Jenkins and GitHub Actions. Both CI jobs run the Maven/TestNG suite against the public Swagger Petstore API, so the build agent or hosted runner must have internet access.
+
+### Running Tests in Jenkins
+
+1. **Prepare Jenkins:** Ensure the Jenkins agent has JDK 17 and Apache Maven 3.6 or later available on `PATH`.
+2. **Create a Pipeline job:** Connect the job to this Git repository and configure it to use the root-level `Jenkinsfile` (or create a Multibranch Pipeline to discover it automatically).
+3. **Run the pipeline:** The Jenkinsfile checks out the repository and runs `mvn -B clean test`. Maven executes the TestNG suite configured in `testng.xml`.
+4. **Review results:** The post-build step publishes `target/surefire-reports/TEST-*.xml` results and archives generated HTML reports under `reports/` and logs under `logs/`, even when tests fail. Empty results or archives are allowed.
+
+### Running Tests in GitHub Actions
+
+The `.github/workflows/maven.yml` workflow runs on every push, pull request, and manual dispatch (`workflow_dispatch`). It uses an Ubuntu hosted runner, checks out the repository, installs Temurin Java 17, and enables Maven dependency caching.
+
+1. **Enable Actions:** Push the repository to GitHub and ensure Actions are permitted for the repository.
+2. **Start a run:** Push a commit or open/update a pull request to trigger the workflow automatically. To run it manually, open the repository's **Actions** tab, select **Maven Tests**, and choose **Run workflow**.
+3. **Review results:** The workflow runs `mvn --batch-mode --no-transfer-progress clean test`. On completion, download the `test-reports` artifact from the run's summary to inspect Surefire results, ExtentReports, and Log4j2 logs. Artifact upload runs even if tests fail.
 
 ---
 
