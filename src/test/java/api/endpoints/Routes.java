@@ -23,7 +23,10 @@ public class Routes {
 
     //Store module
 
-		//Here you will create Store module URL's
+    public static String get_inventory_url=base_url+"/store/inventory";
+    public static String post_order_url=base_url+"/store/order";
+    public static String get_order_url=base_url+"/store/order/{orderId}";
+    public static String delete_order_url=base_url+"/store/order/{orderId}";
 
     //Pet module
     		//Here you will create Pet module URL's

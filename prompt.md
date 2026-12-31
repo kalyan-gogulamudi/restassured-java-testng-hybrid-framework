@@ -1,7 +1,4 @@
 #Promp
-You are working inside the local Maven project at:
-D:\projects\API\RestAssuredHybridFramework
-
 Before writing any code, inspect the existing framework files to match their exact package names, coding style, Lombok/POJO conventions, Log4j2 logger setup, Java Faker usage, TestNG annotations, and assertion patterns:
 1. pom.xml
 2. testng.xml
@@ -66,3 +63,98 @@ Required Changes & New Files:
 Verification Rules:
 - Do not modify existing `User*` classes or `pom.xml` dependencies unless required for compilation.
 - After generating the files, run `mvn clean test -Dtest=api.test.StoreTests` and fix any compilation or assertion issues until the suite passes cleanly.
+
+
+
+#Prompt2
+You are working inside the local Maven project at:
+D:\projects\API\RestAssuredHybridFramework
+
+Before writing any code, inspect the existing framework files to match their exact package names, coding style, POJO conventions, Log4j2 logger setup, Java Faker usage, TestNG annotations, and assertion patterns:
+1. pom.xml
+2. testng.xml
+3. src/test/resources/routes.properties
+4. src/test/resources/log4j2.xml
+5. src/test/java/api/endpoints/Routes.java
+6. src/test/java/api/endpoints/UserEndPoints.java
+7. src/test/java/api/endpoints/UserEndPoints2.java
+8. src/test/java/api/payloads/User.java
+9. src/test/java/api/test/UserTests.java
+10. src/test/java/api/test/UserTests2.java
+11. src/test/java/api/utilities/ExtentReportManager.java
+
+Task: Automate the Swagger Petstore v2 Pet module (https://petstore.swagger.io/v2) following the exact architecture of the existing User module.
+
+Pet API Endpoints to Implement:
+- POST   /pet                       -> Add a new pet to the store (200 OK)
+- GET    /pet/{petId}               -> Find pet by ID (200 OK; 404 when not found)
+- GET    /pet/findByStatus          -> Find pets by status query param e.g. ?status=available (200 OK)
+- PUT    /pet                       -> Update an existing pet (200 OK)
+- POST   /pet/{petId}/uploadImage   -> Upload an image using multipart/form-data (200 OK)
+- DELETE /pet/{petId}               -> Delete a pet by ID (200 OK; 404 when not found)
+
+Pet JSON Payload Schema:
+{
+"id": 1001,
+"category": {
+"id": 1,
+"name": "Dogs"
+},
+"name": "Buddy",
+"photoUrls": [
+"https://example.com/buddy.jpg"
+],
+"tags": [
+{
+"id": 1,
+"name": "friendly"
+}
+],
+"status": "available"
+}
+
+Required Changes & New Files:
+1. Payload Models (`src/test/java/api/payloads/`):
+   - Create `Category.java` (`id`, `name`) and `Tag.java` (`id`, `name`) matching `User.java` style (getters/setters or Lombok annotations consistent with `User.java`).
+   - Create `Pet.java` with fields: `id` (long/int), `category` (`Category`), `name` (String), `photoUrls` (`List<String>`), `tags` (`List<Tag>`), and `status` (String).
+
+2. Route Constants (`src/test/java/api/endpoints/Routes.java`):
+   - Add Pet endpoint constants alongside existing routes:
+      - `post_pet_url = base_url + "/pet"`
+      - `put_pet_url = base_url + "/pet"`
+      - `get_pet_url = base_url + "/pet/{petId}"`
+      - `get_pet_by_status_url = base_url + "/pet/findByStatus"`
+      - `upload_pet_image_url = base_url + "/pet/{petId}/uploadImage"`
+      - `delete_pet_url = base_url + "/pet/{petId}"`
+
+3. Externalized Routes (`src/test/resources/routes.properties`):
+   - Add `post_pet_url`, `put_pet_url`, `get_pet_url`, `get_pet_by_status_url`, `upload_pet_image_url`, and `delete_pet_url` entries matching the existing property naming convention.
+
+4. Endpoint Service Classes (`src/test/java/api/endpoints/`):
+   - Create `PetEndPoints.java` (mirroring `UserEndPoints.java`, reading URLs from `Routes.java`) with methods:
+      - `createPet(Pet payload)`
+      - `getPet(int petId)`
+      - `getPetsByStatus(String status)` (using `.queryParam("status", status)`)
+      - `updatePet(Pet payload)`
+      - `uploadPetImage(int petId, String additionalMetadata, File imageFile)` (using `.multiPart("additionalMetadata", additionalMetadata)` and `.multiPart("file", imageFile)`)
+      - `deletePet(int petId)`
+   - Create `PetEndPoints2.java` (mirroring `UserEndPoints2.java`, reading URLs from `routes.properties` via `ResourceBundle`) with the same six methods.
+
+5. TestNG Test Classes (`src/test/java/api/test/`):
+   - Create `PetTests.java` (mirroring `UserTests.java`, using `PetEndPoints`, Java Faker for positive `petId`, pet name, category, tags, Log4j2 logging, and sequential `@Test(priority = ...)` execution):
+      - Priority 1: `testPostPet` -> Create a pet, verify `200` status code, and assert returned `id`, `name`, `category.name`, and `status` match the payload.
+      - Priority 2: `testGetPetById` -> Retrieve the created pet by `petId`, verify `200` status code, and assert response fields.
+      - Priority 3: `testGetPetsByStatus` -> Query `status=available`, verify `200` status code, and assert a non-empty JSON array response.
+      - Priority 4: `testUpdatePet` -> Update the pet's `name` and `status` (e.g., to `"sold"`), verify `200` status code, and assert updated values in the response.
+      - Priority 5: `testUploadPetImage` -> Upload a small sample file (create a temporary test file in `@BeforeClass` if none exists in `testData/`) to `/pet/{petId}/uploadImage` and verify `200` status code.
+      - Priority 6: `testDeletePetById` -> Delete the created pet by `petId` and verify `200` status code.
+      - Priority 7: `testGetDeletedPetById` -> Call `GET /pet/{petId}` for the deleted pet and verify `404` status code.
+   - Create `PetTests2.java` (mirroring `UserTests2.java`, using `PetEndPoints2` backed by `routes.properties`).
+
+6. Suite Configuration (`testng.xml`):
+   - Register `api.test.PetTests` in `testng.xml` without removing `ExtentReportManager` or existing `UserTests` / `StoreTests` entries.
+
+Verification Rules:
+- Generate positive integer IDs via `faker.number().numberBetween(10000, 999999)` (avoid `hashCode()`, which can produce negative numbers).
+- Do not modify existing `User*` or `Store*` classes or `pom.xml` dependencies unless needed for compilation.
+- After generating the files, run `mvn clean test -Dtest=api.test.PetTests` and resolve any compilation or assertion errors until all tests pass.

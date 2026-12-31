@@ -48,3 +48,17 @@
 20:00:49.636 [main] INFO  api.test.UserTests - ********** User updated ***************
 20:00:51.152 [main] INFO  api.test.UserTests - **********   Deleting User  ***************
 20:00:53.998 [main] INFO  api.test.UserTests - ********** User deleted ***************
+21:05:44.394 [main] DEBUG api.test.StoreTests - debugging.....
+21:05:44.418 [main] INFO  api.test.StoreTests - ********** Reading store inventory ***************
+21:05:49.038 [main] INFO  api.test.StoreTests - ********** Creating order ***************
+21:05:52.309 [main] INFO  api.test.StoreTests - ********** Order created ***************
+21:05:52.314 [main] INFO  api.test.StoreTests - ********** Reading order ***************
+21:05:54.322 [main] INFO  api.test.StoreTests - ********** Deleting order ***************
+21:05:55.860 [main] INFO  api.test.StoreTests - ********** Order deleted ***************
+21:05:55.862 [main] INFO  api.test.StoreTests - ********** Verifying deleted order ***************
+21:06:28.624 [main] DEBUG api.test.StoreTests2 - debugging.....
+21:06:28.644 [main] INFO  api.test.StoreTests2 - ********** Reading store inventory ***************
+21:06:32.504 [main] INFO  api.test.StoreTests2 - ********** Creating order ***************
+21:06:35.793 [main] INFO  api.test.StoreTests2 - ********** Reading order ***************
+21:06:38.142 [main] INFO  api.test.StoreTests2 - ********** Deleting order ***************
+21:06:39.665 [main] INFO  api.test.StoreTests2 - ********** Verifying deleted order ***************
