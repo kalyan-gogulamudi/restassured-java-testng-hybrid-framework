@@ -287,11 +287,11 @@ Encapsulates user attributes (`id`, `username`, `firstName`, `lastName`, `email`
 
 ### Execution Screenshots
 
-#### Jenkins CI Pipeline — Build #2
+#### Extent Reports Dashboard
 
 ![Jenkins CI Pipeline — Build #2](img.png)
 
-#### Extent Reports Dashboard
+#### Jenkins CI Pipeline — Build
 
 ![Extent Reports Dashboard](img_1.png)
 
