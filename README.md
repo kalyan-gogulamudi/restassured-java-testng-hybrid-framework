@@ -30,6 +30,7 @@
 - [Framework Design Highlights](#-framework-design-highlights)
 - [Reporting & Logging](#-reporting--logging)
 - [Extending the Framework](#-extending-the-framework)
+- [AI-Assisted Generation](#-ai-assisted-generation)
 - [Known Considerations](#-known-considerations)
 - [Author](#-author)
 
@@ -110,6 +111,7 @@ Base URI: [https://petstore.swagger.io/v2](https://petstore.swagger.io/v2)
 
 ```text
 restassured-java-testng-hybrid-framework/
+├── prompt.md                               # AI prompts used to generate the Store and Pet modules
 ├── pom.xml                                  # Maven dependencies, properties, and Surefire plugin
 ├── testng.xml                               # TestNG suite definition and ExtentReports listener
 ├── testData/
@@ -120,13 +122,25 @@ restassured-java-testng-hybrid-framework/
 │       │   └── api/
 │       │       ├── endpoints/
 │       │       │   ├── Routes.java          # Centralized base URL and endpoint constants
-│       │       │   ├── UserEndPoints.java   # CRUD service methods using Routes.java
-│       │       │   └── UserEndPoints2.java  # CRUD service methods using routes.properties
+│       │       │   ├── UserEndPoints.java   # User CRUD service methods using Routes.java
+│       │       │   ├── UserEndPoints2.java  # User CRUD service methods using routes.properties
+│       │       │   ├── StoreEndPoints.java  # Store service methods using Routes.java
+│       │       │   ├── StoreEndPoints2.java # Store service methods using routes.properties
+│       │       │   ├── PetEndPoints.java    # Pet service methods using Routes.java
+│       │       │   └── PetEndPoints2.java   # Pet service methods using routes.properties
 │       │       ├── payloads/
-│       │       │   └── User.java            # POJO model for User serialization
+│       │       │   ├── User.java            # POJO model for User serialization
+│       │       │   ├── Order.java           # POJO model for Store order serialization
+│       │       │   ├── Category.java        # POJO model for Pet category
+│       │       │   ├── Tag.java             # POJO model for Pet tags
+│       │       │   └── Pet.java             # POJO model for Pet serialization
 │       │       ├── test/
-│       │       │   ├── UserTests.java       # CRUD flow using Routes.java + Java Faker
-│       │       │   ├── UserTests2.java      # CRUD flow using externalized routes.properties
+│       │       │   ├── UserTests.java       # User CRUD flow using Routes.java + Java Faker
+│       │       │   ├── UserTests2.java      # User CRUD flow using externalized routes.properties
+│       │       │   ├── StoreTests.java      # Store inventory and order tests
+│       │       │   ├── StoreTests2.java     # Store tests using externalized routes.properties
+│       │       │   ├── PetTests.java        # Pet CRUD, status, and image upload tests
+│       │       │   ├── PetTests2.java       # Pet tests using externalized routes.properties
 │       │       │   └── DataDrivenTests.java # Excel-driven user creation and deletion tests
 │       │       └── utilities/
 │       │           ├── DataProviders.java   # TestNG @DataProvider methods (Data, UserNames)
@@ -286,11 +300,30 @@ To onboard a new API module (for example, **Pet** or **Store** endpoints):
 
 ---
 
-## ⚠ Known Considerations
+## 🤖 AI-Assisted Generation
 
-- **Shared Public Environment:** Because Swagger Petstore is a public sandbox shared globally, created user records are stateful and may occasionally be modified or purged externally.
-- **Dynamic ID Generation:** `UserTests` derives user IDs via Java Faker `hashCode()`, which can produce negative integers or vary across runs.
-- **Ordered Execution:** CRUD test methods rely on explicit TestNG `priority` attributes to ensure creation precedes retrieval, update, and deletion.
+The Store and Pet automation modules were created using AI-assisted code generation prompts in [`prompt.md`](prompt.md).
+
+- The **Store prompt** specifies the order payload model, Store routes, endpoint service classes, and sequential inventory/order TestNG tests.
+- The **Pet prompt** specifies Pet, Category, and Tag payload models, Pet routes, endpoint service methods, and tests for CRUD, status filtering, and image upload.
+- Generated modules follow the existing framework conventions: REST Assured request methods, TestNG priorities and lifecycle hooks, Java Faker data generation, Log4j2 logging, and ExtentReports integration.
+- `testng.xml` registers `api.test.StoreTests` and `api.test.PetTests` for suite execution.
+
+Run the generated module tests independently:
+
+`mvn clean test -Dtest=api.test.StoreTests`
+
+`mvn clean test -Dtest=api.test.PetTests`
+
+> AI-generated code should be reviewed and verified against the live API before being considered production-ready.
+
+---
+
+## ⚠️ Known Considerations
+
+- **Shared Public Environment:** Swagger Petstore is a public sandbox shared globally, so created users, orders, and pets may be modified or purged externally.
+- **Stateful CRUD Tests:** Store and Pet test methods run in priority order because later methods depend on records created by earlier methods.
+- **Dynamic Data:** Java Faker generates positive dynamic IDs and values for data variation across test runs.
 - **Generated Artifacts:** `logs/`, `reports/`, and `target/` are runtime build outputs and should remain excluded from version control.
 
 ---
